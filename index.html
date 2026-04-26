@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wumpus World – Logic Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+    <h1>Wumpus World <span>Knowledge-Based Agent — AI 2002 Assignment 6</span></h1>
+    <hr>
+
+    <!-- Controls -->
+    <div class="controls">
+      <label>Rows <input type="number" id="rows" value="4" min="3" max="7" /></label>
+      <label>Cols <input type="number" id="cols" value="4" min="3" max="7" /></label>
+      <label>Pits <input type="number" id="npits" value="3" min="1" max="8" /></label>
+      <button id="btn-new"  onclick="newGame()">New Game</button>
+      <button id="btn-step" onclick="stepAgent()">Step Agent</button>
+      <button id="btn-auto" onclick="autoRun()">Auto Run</button>
+      <button id="btn-stop" onclick="stopAuto()">Stop</button>
+    </div>
+
+    <!-- Metrics Dashboard -->
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Inference Steps</div>
+        <div class="metric-value" id="m-steps">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Cells Visited</div>
+        <div class="metric-value" id="m-visited">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Safe Cells Found</div>
+        <div class="metric-value" id="m-safe">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Status</div>
+        <div class="metric-value" id="m-status">Ready</div>
+      </div>
+    </div>
+
+    <!-- Current Percepts -->
+    <div class="percept-bar">
+      <strong>Percepts at agent position:</strong>
+      <span id="percepts">—</span>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="leg"><div class="dot agent-dot"></div> Agent</div>
+      <div class="leg"><div class="dot safe-dot"></div> Safe (KB proven)</div>
+      <div class="leg"><div class="dot visited-dot"></div> Visited</div>
+      <div class="leg"><div class="dot unknown-dot"></div> Unknown</div>
+      <div class="leg"><div class="dot hazard-dot"></div> Pit / Wumpus</div>
+    </div>
+
+    <!-- Grid -->
+    <div id="grid-wrap"></div>
+
+    <!-- Log -->
+    <div class="log-title">Agent Log</div>
+    <div class="log" id="log"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
